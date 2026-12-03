@@ -1,0 +1,60 @@
+<aside th:fragment="sidebar" class ="sidebar">
+
+    <div class="brand">
+        <h3>Employee Tracker</h3>
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li>
+            <a th:href="@{/, /dashboard}" class="active">
+                <span>⌂</span> Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/employees}">
+                <span>♙</span> Employees
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/skills}">
+                <span>✧</span> Skills
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/companies}">
+                <span>▦</span> Companies
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/projects}">
+                <span>▣</span> Projects
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/assignments}">
+                <span>⇄</span> Assignments
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/search}">
+                <span>⌕</span> Search
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="sidebar-footer">
+        <a th:href="@{/logout}">
+            <span>↪</span> Logout
+        </a>
+    </div>
+
+</aside>
+

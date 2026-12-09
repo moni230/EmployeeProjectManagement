@@ -56,10 +56,11 @@ import java.util.List;
             throw new EmployeeNotFoundException("Skill Id doesn't existed!");
         }
 
+        Integer id = skills.getEmployees().getEmpId();
+        repo.findById(id).orElseThrow(()-> new EmployeeNotFoundException("Employee not found!"));
+
         skills.setSkillId(skillId);
         return skillRepo.save(skills);
-
-
     }
 
     public void deleteSkillById(int skillId) {
@@ -72,5 +73,10 @@ import java.util.List;
         }
 
     }
+
+    public EmployeeSkills viewSkillById(int skillId){
+          return  skillRepo.findById(skillId).orElseThrow(()-> new EmployeeNotFoundException("Skill not found"));
+    }
 }
+
 

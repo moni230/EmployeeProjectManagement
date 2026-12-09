@@ -21,9 +21,6 @@ public class CompanyService {
 
     public Company addCompanies(Company company) {
 
-        if(companyrepo.existsById(company.getCompanyId())){
-            throw new EmployeeNotFoundException("ID already exists!");
-        }
           return companyrepo.save(company);
 
     }

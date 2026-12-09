@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Management</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <h1>Project Management</h1>
+    <p>Manage projects associated with companies.</p>
+
+    <p th:if="${message}" th:text="${message}"></p>
+
+    <section class="content-section">
+
+        <h2>Add Project</h2>
+
+        <form th:action="@{/saveproject}"
+              th:object="${project}"
+              method="post">
+
+            <div class="form-row">
+                <label>Project Name</label>
+                <input type="text"
+                       th:field="*{projectName}"
+                       placeholder="Enter Project Name"
+                       required>
+            </div>
+
+            <div class="form-row">
+                <label>Company ID</label>
+                <input type="number"
+                       th:field="*{company.companyId}"
+                       placeholder="Enter Company ID"
+                       required>
+            </div>
+
+            <button type="submit">Add Project</button>
+
+        </form>
+
+    </section>
+
+    <section class="content-section">
+
+        <h2>Project Details</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Project ID</th>
+                <th>Project Name</th>
+                <th>Company ID</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="p : ${projects}">
+
+                <td th:text="${p.projectId}"></td>
+                <td th:text="${p.projectName}"></td>
+                <td th:text="${p.company.companyId}"></td>
+
+                <td>
+                    <a th:href="@{/editproject/{id}(id=${p.projectId})}">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/deleteproject-page/{id}(id=${p.projectId})}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(projects)}">
+                <td colspan="4">No project records available.</td>
+            </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+</body>
+</html>

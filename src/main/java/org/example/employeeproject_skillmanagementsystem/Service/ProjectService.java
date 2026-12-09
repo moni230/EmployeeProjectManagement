@@ -1,54 +1,59 @@
 package org.example.employeeproject_skillmanagementsystem.Service;
-import org.example.employeeproject_skillmanagementsystem.Entity.Company;
+
 import org.example.employeeproject_skillmanagementsystem.Entity.Project;
 import org.example.employeeproject_skillmanagementsystem.GlobalExceptionHandler.EmployeeNotFoundException;
-import org.example.employeeproject_skillmanagementsystem.Repository.CompanyRepo;
 import org.example.employeeproject_skillmanagementsystem.Repository.ProjectRepo;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProjectService {
 
-    private ProjectRepo projectrepo;
-    private CompanyRepo companyrepo;
+    private final ProjectRepo projectrepo;
 
-    public ProjectService(ProjectRepo projectrepo, CompanyRepo companyrepo){
+    public ProjectService(ProjectRepo projectrepo) {
         this.projectrepo = projectrepo;
-        this.companyrepo = companyrepo;
     }
 
     public List<Project> getProjects() {
-
         return projectrepo.findAll();
-
     }
 
     public Project addProjects(Project project) {
 
-        if(projectrepo.existsById(project.getProjectId())){
-            throw new EmployeeNotFoundException("Id already exists!");
+        if(projectrepo.existsByProjectName(project.getProjectName())){
+            throw new EmployeeNotFoundException("Project name already exists!");
         }
-        Integer id = project.getCompany().getCompanyId();
-        Company company = companyrepo.findById(id).orElseThrow(()-> new EmployeeNotFoundException("Company id not exist"));
-
-        project.setCompany(company);
         return projectrepo.save(project);
     }
 
-    public Project updateProjectById(Project project, int projectId) {
-
-        if(!projectrepo.existsById(projectId)){
-            throw new EmployeeNotFoundException("Project details with Id: "+ projectId +" not existed");
+    public Project updateProjectByName(Project project, String projectName) {
+        if(!projectrepo.existsByProjectName(projectName)){
+            throw new EmployeeNotFoundException("Project not found!");
         }
-        project.setProjectId(projectId);
+
+        project.setProjectName(projectName);
         return projectrepo.save(project);
+    }
+
+    public Optional<Project> viewProjectByName(String projectName) {
+        if (!projectrepo.existsByProjectName(projectName)) {
+
+            throw new EmployeeNotFoundException("Project not found!");
+        }
+        return projectrepo.findByProjectName(projectName);
     }
 
     public void deleteProjectById(int projectId) {
-        if(!projectrepo.existsById(projectId)){
-            throw new EmployeeNotFoundException("Project details with Id: "+ projectId +" not existed");
+
+        if (!projectrepo.existsById(projectId)) {
+            throw new EmployeeNotFoundException(
+                    "Project details with ID: " + projectId + " not found!");
         }
+
         projectrepo.deleteById(projectId);
     }
+
 }

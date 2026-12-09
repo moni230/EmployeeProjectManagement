@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,10 +18,6 @@ public class EmployeeController {
     @Autowired
     EmployeeService service;
 
-//    @RequestMapping("/")
-//    public String Greet(){
-//        return "Welcome to Employees Project Skill Dashboard";
-//    }
 
     @GetMapping("/viewall")
     @ResponseBody
@@ -52,7 +49,6 @@ public class EmployeeController {
     @ResponseBody
     public  ResponseEntity<Optional<Employees>> viewEmployee(@PathVariable int empId){
         return ResponseEntity.ok(service.viewEmployeeById(empId));
-
     }
 
     @GetMapping("/employees")
@@ -65,8 +61,49 @@ public class EmployeeController {
     }
 
     @PostMapping("/saveemployee")
-    public String saveemployeePage(@ModelAttribute Employees employees){
-         service.addEmployees(employees);
+    public String saveemployeePage(@ModelAttribute Employees employees, RedirectAttributes redirectAttributes){
+        Employees savedEmployee =  service.addEmployees(employees);
+         redirectAttributes.addFlashAttribute("message", "Employee added successfully!");
          return "redirect:/employees";
     }
+    @GetMapping("/editemployee/{empId}")
+    public String editEmployee(@PathVariable int empId, Model model) {
+
+        Employees employee = service.viewEmployeeById(empId)
+                .orElseThrow();
+
+        model.addAttribute("employee", employee);
+
+        return "edit-employees";
+    }
+
+    // Update employee
+    @PostMapping("/updateemployee-page/{empId}")
+    public String updateEmployeePage(
+            @PathVariable int empId,
+            @ModelAttribute Employees employees,
+            RedirectAttributes redirectAttributes) {
+
+        service.updateEmployeeById(employees, empId);
+
+        redirectAttributes.addFlashAttribute(
+                "message", "Employee updated successfully!");
+
+        return "redirect:/employees";
+    }
+
+    // Delete employee
+    @PostMapping("/deleteemployee-page/{empId}")
+    public String deleteEmployeePage(
+            @PathVariable int empId,
+            RedirectAttributes redirectAttributes) {
+
+        service.deleteEmployeeById(empId);
+
+        redirectAttributes.addFlashAttribute(
+                "message", "Employee deleted successfully!");
+
+        return "redirect:/employees";
+    }
+
 }

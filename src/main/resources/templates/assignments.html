@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Assignments</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <h1>Project Assignments</h1>
+    <p>Manage employee assignments to projects.</p>
+
+    <p th:if="${message}" th:text="${message}"></p>
+
+    <section class="content-section">
+
+        <h2>Assign Employee</h2>
+
+        <form th:action="@{/saveassignment}"
+              th:object="${assignment}"
+              method="post">
+
+            <div class="form-row">
+                <label>Employee ID</label>
+                <input type="number"
+                       th:field="*{employee.empId}"
+                       placeholder="Enter Employee ID"
+                       required>
+            </div>
+
+            <div class="form-row">
+                <label>Project ID</label>
+                <input type="number"
+                       th:field="*{project.projectId}"
+                       placeholder="Enter Project ID"
+                       required>
+            </div>
+
+            <button type="submit">Assign Employee</button>
+
+        </form>
+
+    </section>
+
+    <section class="content-section">
+
+        <h2>Assignment Details</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Assignment ID</th>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Project ID</th>
+                <th>Project Name</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="a : ${assignments}">
+
+                <td th:text="${a.id}"></td>
+                <td th:text="${a.employee.empId}"></td>
+                <td th:text="${a.employee.empName}"></td>
+                <td th:text="${a.project.projectId}"></td>
+                <td th:text="${a.project.projectName}"></td>
+
+                <td>
+                    <a th:href="@{/editassignment/{id}(id=${a.id})}">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/deleteassignment-page/{id}(id=${a.id})}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(assignments)}">
+                <td colspan="6">No assignment records available.</td>
+            </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+</body>
+</html>

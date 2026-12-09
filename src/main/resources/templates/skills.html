@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Skills Management</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <h1>Skills Management</h1>
+    <p>Manage employee technical and professional skills.</p>
+
+    <p th:if="${message}" th:text="${message}"></p>
+
+    <!-- Add Employee Skills -->
+    <section class="content-section">
+
+        <h2>Add Employee Skills</h2>
+
+        <form th:action="@{/saveskill}"
+              th:object="${skill}"
+              method="post">
+
+            <div class="form-row">
+                <label>Employee ID</label>
+                <input type="number"
+                       th:field="*{employees.empId}"
+                       placeholder="Enter Employee ID"
+                       required>
+            </div>
+
+            <div class="form-row">
+                <label>Skill Name</label>
+                <input type="text"
+                       th:field="*{skillName}"
+                       placeholder="Enter Skill Name"
+                       required>
+            </div>
+
+            <button type="submit">Add Skill</button>
+
+        </form>
+
+    </section>
+
+    <!-- View Employee Skills -->
+    <section class="content-section">
+
+        <h2>Employee Skills</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Skill ID</th>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Skill Name</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="s : ${skills}">
+
+                <td th:text="${s.skillId}"></td>
+
+                <td th:text="${s.employees.empId}"></td>
+
+                <td th:text="${s.employees.empName}"></td>
+
+                <td th:text="${s.skillName}"></td>
+
+                <td>
+                    <a th:href="@{/editskill/{id}(id=${s.skillId})}">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/deleteskill-page/{id}(id=${s.skillId})}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(skills)}">
+                <td colspan="5">No skill records available.</td>
+            </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,8 +1,5 @@
 package org.example.employeeproject_skillmanagementsystem.Entity;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,10 +11,11 @@ import lombok.NoArgsConstructor;
 public class Project {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer projectId;
+
     private String projectName;
 
-    @ManyToOne
-    @JoinColumn(name = "companyId")
-    private Company company;
+    @Column(length = 200)
+    private String Skills;
 }

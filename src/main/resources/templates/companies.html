@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Company Management</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <h1>Company Management</h1>
+    <p>Manage companies registered in the system.</p>
+
+    <p th:if="${message}" th:text="${message}"></p>
+
+    <section class="content-section">
+
+        <h2>Add Company</h2>
+
+        <form th:action="@{/savecompany}"
+              th:object="${company}"
+              method="post">
+
+            <div class="form-row">
+                <label>Company Name</label>
+                <input type="text"
+                       th:field="*{companyName}"
+                       placeholder="Enter Company Name"
+                       required>
+            </div>
+
+            <div class="form-row">
+                <label>Location</label>
+                <input type="text"
+                       th:field="*{location}"
+                       placeholder="Enter Location"
+                       required>
+            </div>
+
+            <button type="submit">Add Company</button>
+
+        </form>
+
+    </section>
+
+    <section class="content-section">
+
+        <h2>Company Details</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Company ID</th>
+                <th>Company Name</th>
+                <th>Location</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="c : ${companies}">
+
+                <td th:text="${c.companyId}"></td>
+                <td th:text="${c.companyName}"></td>
+                <td th:text="${c.location}"></td>
+
+                <td>
+                    <a th:href="@{/editcompany/{id}(id=${c.companyId})}">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/deletecompany-page/{id}(id=${c.companyId})}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(companies)}">
+                <td colspan="4">No company records available.</td>
+            </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+</body>
+</html>

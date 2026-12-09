@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Company</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <h1>Edit Company</h1>
+
+    <section class="content-section">
+
+        <form th:action="@{/updatecompany-page/{id}(id=${company.companyId})}"
+              th:object="${company}"
+              method="post">
+
+            <div class="form-row">
+                <label>Company ID</label>
+                <input type="number" th:field="*{companyId}" readonly>
+            </div>
+
+            <div class="form-row">
+                <label>Company Name</label>
+                <input type="text" th:field="*{companyName}" required>
+            </div>
+
+            <div class="form-row">
+                <label>Location</label>
+                <input type="text" th:field="*{location}" required>
+            </div>
+
+            <button type="submit">Update Company</button>
+
+        </form>
+
+    </section>
+
+</main>
+</body>
+</html>

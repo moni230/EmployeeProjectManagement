@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Skill</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <h1>Edit Employee Skill</h1>
+
+    <section class="content-section">
+
+        <form th:action="@{/updateskill-page/{id}(id=${skill.skillId})}"
+              th:object="${skill}"
+              method="post">
+
+            <div class="form-row">
+                <label>Skill ID</label>
+                <input type="number" th:field="*{skillId}" readonly>
+            </div>
+
+            <div class="form-row">
+                <label>Employee ID</label>
+                <input type="number"
+                       th:field="*{employees.empId}"
+                       required>
+            </div>
+
+            <div class="form-row">
+                <label>Skill Name</label>
+                <input type="text"
+                       th:field="*{skillName}"
+                       required>
+            </div>
+
+            <button type="submit">Update Skill</button>
+
+        </form>
+
+    </section>
+
+</main>
+</body>
+</html>

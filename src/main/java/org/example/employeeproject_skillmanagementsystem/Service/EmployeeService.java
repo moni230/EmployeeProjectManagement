@@ -5,8 +5,6 @@ import org.example.employeeproject_skillmanagementsystem.GlobalExceptionHandler.
 import org.example.employeeproject_skillmanagementsystem.Repository.EmployeeRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.ErrorResponseException;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -17,16 +15,12 @@ public class EmployeeService {
     EmployeeRepo repo;
 
     public List<Employees> getAllEmployees() {
+
         return repo.findAll();
     }
 
     public Employees addEmployees(Employees employees) {
 
-        boolean exists = repo.existsById(employees.getEmpId());
-
-        if(exists){
-            throw new EmployeeNotFoundException("Id already exists!");
-        }
         return repo.save(employees);
     }
 

@@ -1,0 +1,48 @@
+
+                    <!DOCTYPE html>
+                    <html xmlns:th="http://www.thymeleaf.org">
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>Edit Project</title>
+                        <link rel="stylesheet" th:href="@{/style.css}">
+                    </head>
+                    <body>
+
+                    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+                    <main class="main-content">
+
+                        <h1>Edit Project</h1>
+
+                        <section class="content-section">
+
+                            <form th:action="@{/updateproject-page/{id}(id=${project.projectId})}"
+                                  th:object="${project}"
+                                  method="post">
+
+                                <div class="form-row">
+                                    <label>Project ID</label>
+                                    <input type="number" th:field="*{projectId}" readonly>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Project Name</label>
+                                    <input type="text" th:field="*{projectName}" required>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Company ID</label>
+                                    <input type="number"
+                                           th:field="*{company.companyId}"
+                                           required>
+                                </div>
+
+                                <button type="submit">Update Project</button>
+
+                            </form>
+
+                        </section>
+
+                    </main>
+                    </body>
+                    </html>

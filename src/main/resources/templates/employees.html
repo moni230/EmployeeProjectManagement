@@ -4,10 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <title>Employee Management</title>
+
     <link rel="stylesheet" th:href="@{/style.css}">
 </head>
+
 <body>
 
+<!-- Sidebar -->
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
 <main class="main-content">
@@ -15,43 +18,72 @@
     <h1>Employee Management</h1>
     <p>Manage your employee records here.</p>
 
+
     <!-- Add Employee Form -->
-    <section class="form-section">
+    <section class="content-section">
+
         <h2>Add Employee</h2>
 
-        <form id="employeeForm">
+        <!-- Success Message -->
+        <p th:if="${message}"
+           th:text="${message}"
+           style="color: green;">
+        </p>
 
-            <label>Employee ID</label>
-            <input type="number" id="empId" required>
+        <form class="employee-form"
+              th:action="@{/saveemployee}"
+              th:object="${employee}"
+              method="post">
 
-            <label>Employee Name</label>
-            <input type="text" id="empName" required>
+            <div class="form-row">
+                <label>Employee Name</label>
+                <input type="text"
+                       th:field="*{empName}"
+                       required>
+            </div>
 
-            <label>Email</label>
-            <input type="email" id="email" required>
+            <div class="form-row">
+                <label>Email</label>
+                <input type="email"
+                       th:field="*{email}"
+                       required>
+            </div>
 
-            <label>Department</label>
-            <input type="text" id="department" required>
+            <div class="form-row">
+                <label>Department</label>
+                <input type="text"
+                       th:field="*{department}"
+                       required>
+            </div>
 
-            <label>Designation</label>
-            <input type="text" id="designation" required>
+            <div class="form-row">
+                <label>Designation</label>
+                <input type="text"
+                       th:field="*{designation}"
+                       required>
+            </div>
 
-            <label>Experience (Years)</label>
-            <input type="number" id="experience" required>
+            <div class="form-row">
+                <label>Experience (Years)</label>
+                <input type="number"
+                       th:field="*{experience}"
+                       required>
+            </div>
 
             <button type="submit">Add Employee</button>
 
         </form>
 
-        <p id="message"></p>
     </section>
 
-    <!-- Employee Table -->
-    <section class="table-section">
+
+    <!-- Employee Details Table -->
+    <section class="content-section">
 
         <h2>Employee Details</h2>
 
         <table>
+
             <thead>
             <tr>
                 <th>ID</th>
@@ -64,16 +96,53 @@
             </tr>
             </thead>
 
-            <tbody id="employeeTable">
+            <tbody>
+
+            <tr th:each="emp : ${employees}">
+
+                <td th:text="${emp.empId}"></td>
+
+                <td th:text="${emp.empName}"></td>
+
+                <td th:text="${emp.email}"></td>
+
+                <td th:text="${emp.department}"></td>
+
+                <td th:text="${emp.designation}"></td>
+
+                <td th:text="${emp.experience}"></td>
+
+                <td>
+
+                    <a th:href="@{/editemployee/{id}(id=${emp.empId})}">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/deleteemployee-page/{id}(id=${emp.empId})}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(employees)}">
+                <td colspan="7">
+                    No employee records available.
+                </td>
+            </tr>
+
             </tbody>
+
         </table>
 
     </section>
 
 </main>
-<!--<a th: href ="@{/employees}"></a>-->
-<!--<script th:src="@{/js/employees.js}"></script>-->
 
 </body>
 </html>
-

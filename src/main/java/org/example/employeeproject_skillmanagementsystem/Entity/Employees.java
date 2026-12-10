@@ -22,5 +22,6 @@ public class Employees {
     private String department;
     private String designation;
     private Integer experience;
+    private String Skills;
     
 }

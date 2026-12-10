@@ -1,23 +1,26 @@
 package org.example.employeeproject_skillmanagementsystem.Entity;
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@Entity
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-@Entity
-public class EmployeeSkills {
+public class Assignment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int skillId;
+    private Integer assignmentid;
+
+    @ManyToOne
+    @JoinColumn(name = "projectId")
+    private Project project;
 
     @ManyToOne
     @JoinColumn(name = "empId")
-    private Employees employees;
+    private Employees employee;
 
-    private String skillName;
+    private String status;
 
 }

@@ -1,5 +1,4 @@
 package org.example.employeeproject_skillmanagementsystem.QuartzConfig;
-
 import org.example.employeeproject_skillmanagementsystem.UnassignedEmployeeJob.UnassignedEmployeeQuartzJob;
 import org.quartz.DateBuilder;
 import org.quartz.JobBuilder;
@@ -26,35 +25,26 @@ public class QuartzConfiguration {
     }
 
     @Bean
-    public Trigger unassignedEmployeeReportTrigger(
-            JobDetail unassignedEmployeeReportJobDetail) {
+    public Trigger unassignedEmployeeReportTrigger(JobDetail unassignedEmployeeReportJobDetail) {
 
         return TriggerBuilder.newTrigger()
                 .forJob(unassignedEmployeeReportJobDetail)
                 .withIdentity("unassignedEmployeeReportTrigger")
-                .startAt(DateBuilder.futureDate(
-                        5, DateBuilder.IntervalUnit.SECOND))
-                .withSchedule(
-                        SimpleScheduleBuilder.simpleSchedule()
-                                .withIntervalInSeconds(5)
-                )
+                .startAt(DateBuilder.futureDate(5, DateBuilder.IntervalUnit.SECOND))
+                .withSchedule(SimpleScheduleBuilder.simpleSchedule().withIntervalInSeconds(5))
                 .build();
     }
 
     @Bean
-    public SchedulerFactoryBeanCustomizer quartzJobFactoryCustomizer(
-            AutowireCapableBeanFactory beanFactory) {
-
+    public SchedulerFactoryBeanCustomizer quartzJobFactoryCustomizer(AutowireCapableBeanFactory beanFactory) {
         return schedulerFactory ->
-                schedulerFactory.setJobFactory(
-                        new SpringBeanJobFactory() {
-                            @Override
-                            protected Object createJobInstance(
-                                    TriggerFiredBundle bundle) throws Exception {
-                                Object job = super.createJobInstance(bundle);
-                                beanFactory.autowireBean(job);
-                                return job;
-                            }
-                        });
+                schedulerFactory.setJobFactory(new SpringBeanJobFactory() {
+                    @Override
+                    protected Object createJobInstance(TriggerFiredBundle bundle) throws Exception {
+                        Object job = super.createJobInstance(bundle);
+                        beanFactory.autowireBean(job);
+                        return job;
+                    }
+                });
     }
 }

@@ -1,10 +1,9 @@
 package org.example.employeeproject_skillmanagementsystem.Service;
-
 import jakarta.transaction.Transactional;
 import org.example.employeeproject_skillmanagementsystem.Entity.Assignment;
 import org.example.employeeproject_skillmanagementsystem.Entity.Employees;
 import org.example.employeeproject_skillmanagementsystem.Entity.Project;
-import org.example.employeeproject_skillmanagementsystem.GlobalExceptionHandler.EmployeeNotFoundException;
+import org.example.employeeproject_skillmanagementsystem.GlobalExceptionHandler.DetailsNotFoundException;
 import org.example.employeeproject_skillmanagementsystem.Repository.AssignmentRepo;
 import org.example.employeeproject_skillmanagementsystem.Repository.EmployeeRepo;
 import org.example.employeeproject_skillmanagementsystem.Repository.ProjectRepo;
@@ -20,29 +19,24 @@ public class AssignmentService {
 
     @Autowired
     ProjectRepo projectRepo;
-
     @Autowired
     EmployeeRepo employeeRepo;
-
     @Autowired
     AssignmentRepo assignmentRepo;
 
     @Transactional
     public List<String> assignEmployees(String projectName) {
 
-        Project project = projectRepo
-                .findByProjectName(projectName)
-                .orElseThrow(() ->
-                        new EmployeeNotFoundException("Project not found"));
+        Project project = projectRepo.findByProjectName(projectName).orElseThrow(() ->
+                        new DetailsNotFoundException("Project not found"));
 
         String projectSkills = project.getSkills();
 
         if (projectSkills == null || projectSkills.isBlank()) {
-            throw new EmployeeNotFoundException("Project skills are empty");
+            throw new DetailsNotFoundException("Project skills are empty");
         }
 
-        List<String> requiredSkills =
-                Arrays.stream(projectSkills.split(","))
+        List<String> requiredSkills = Arrays.stream(projectSkills.split(","))
                         .map(String::trim)
                         .filter(s -> !s.isEmpty())
                         .toList();
@@ -59,84 +53,56 @@ public class AssignmentService {
                 continue;
             }
 
-            List<String> empSkills =
-                    Arrays.stream(employeeSkills.split(","))
+            List<String> empSkills = Arrays.stream(employeeSkills.split(","))
                             .map(String::trim)
                             .filter(s -> !s.isEmpty())
                             .toList();
 
             boolean eligible = requiredSkills.stream()
-                    .anyMatch(required ->
-                            empSkills.stream()
-                                    .anyMatch(empSkill ->
-                                            empSkill.equalsIgnoreCase(required)
-                                    )
-                    );
+                                    .anyMatch(required -> empSkills.stream()
+                                    .anyMatch(empSkill -> empSkill.equalsIgnoreCase(required)));
 
             if (eligible) {
 
-                Optional<Assignment> existingAssignment =
-                        assignmentRepo.findByEmployee_EmpIdAndStatus(
-                                employee.getEmpId(), "ASSIGNED");
-
+                Optional<Assignment> existingAssignment = assignmentRepo.findByEmployee_EmpIdAndStatus(employee.getEmpId(), "ASSIGNED");
                 if (existingAssignment.isPresent()) {
 
-                    String previousProject = existingAssignment
-                            .get().getProject().getProjectName();
-
+                    String previousProject = existingAssignment.get().getProject().getProjectName();
                     messages.add(employee.getEmpName()
-                            + " is already assigned to "
-                            + previousProject);
-
+                            + " is already assigned to " + previousProject);
                     continue;
                 }
-
                 Assignment assignment = new Assignment();
 
                 assignment.setEmployee(employee);
                 assignment.setProject(project);
                 assignment.setStatus("ASSIGNED");
-
                 assignmentRepo.save(assignment);
 
-                messages.add(employee.getEmpName()
-                        + " successfully assigned to "
-                        + projectName);
+                messages.add(employee.getEmpName() + " successfully assigned to " + projectName);
             }
         }
-
         if (messages.isEmpty()) {
             messages.add("No eligible employees found");
         }
-
         return messages;
     }
 
-    public String unassignEmployee(
-            Integer empId, Integer projectId) {
+    public String unassignEmployee(Integer empId, Integer projectId) {
 
-        Assignment assignment = assignmentRepo
-                .findByEmployee_EmpIdAndProject_ProjectIdAndStatus(
-                        empId, projectId, "ASSIGNED").orElseThrow(() -> new EmployeeNotFoundException("Active assignment not found"));
-
+        Assignment assignment = assignmentRepo.findByEmployee_EmpIdAndProject_ProjectIdAndStatus(empId, projectId, "ASSIGNED").orElseThrow(() -> new DetailsNotFoundException("Active assignment not found"));
         assignment.setStatus("UNASSIGNED");
-
         assignmentRepo.save(assignment);
-
         return "Employee successfully unassigned from project";
     }
 
-    public List<Employees> getEmployeesByProject(Integer projectId) {
-
-        List<Assignment> assignments = assignmentRepo.findByProject_ProjectId(projectId);
-
+    public List<Employees> getEmployeesByProject(Integer projectId, String status) {
+        List<Assignment> assignments = assignmentRepo.findByProject_ProjectIdAndStatus(projectId, status);
         return assignments.stream()
                 .map(Assignment::getEmployee)
                 .toList();
     }
-
     public List<Employees> getUnassignedEmployees() {
         return assignmentRepo.findUnassignedEmployees();
     }
-
 }

@@ -3,16 +3,12 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
-
 import jakarta.mail.internet.MimeMessage;
-
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
-
 import org.example.employeeproject_skillmanagementsystem.Entity.Employees;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
@@ -60,15 +56,13 @@ import org.springframework.stereotype.Service;
 
         private byte[] generatePdf(List<Employees> employees)
                 throws IOException {
-
             try (PDDocument document = new PDDocument();
                  ByteArrayOutputStream output = new ByteArrayOutputStream()) {
 
                 PDPage page = new PDPage();
                 document.addPage(page);
 
-                PDPageContentStream content =
-                        new PDPageContentStream(document, page);
+                PDPageContentStream content = new PDPageContentStream(document, page);
 
                 float y = 750;
 
@@ -103,31 +97,23 @@ import org.springframework.stereotype.Service;
                             y = 750;
                         }
 
-                        y = writeLine(content, 50, y,
-                                "Employee ID: " + employee.getEmpId(),
+                        y = writeLine(content, 50, y, "Employee ID: " + employee.getEmpId(),
                                 PDType1Font.HELVETICA, 10);
-                        y = writeLine(content, 50, y,
-                                "Name: " + safe(employee.getEmpName()),
+                        y = writeLine(content, 50, y, "Name: " + (employee.getEmpName()),
                                 PDType1Font.HELVETICA, 10);
-                        y = writeLine(content, 50, y,
-                                "Email: " + safe(employee.getEmail()),
+                        y = writeLine(content, 50, y, "Email: " + (employee.getEmail()),
                                 PDType1Font.HELVETICA, 10);
-                        y = writeLine(content, 50, y,
-                                "Department: " + safe(employee.getDepartment()),
+                        y = writeLine(content, 50, y, "Department: " + (employee.getDepartment()),
                                 PDType1Font.HELVETICA, 10);
-                        y = writeLine(content, 50, y,
-                                "Designation: " + safe(employee.getDesignation()),
+                        y = writeLine(content, 50, y, "Designation: " + (employee.getDesignation()),
                                 PDType1Font.HELVETICA, 10);
-                        y = writeLine(content, 50, y,
-                                "Experience: " + employee.getExperience(),
+                        y = writeLine(content, 50, y, "Experience: " + employee.getExperience(),
                                 PDType1Font.HELVETICA, 10);
-                        y = writeLine(content, 50, y,
-                                "Skills: " + safe(employee.getSkills()),
+                        y = writeLine(content, 50, y, "Skills: " + (employee.getSkills()),
                                 PDType1Font.HELVETICA, 10);
 
                         y -= 10;
-                        y = writeLine(content, 50, y,
-                                "----------------------------------------------",
+                        y = writeLine(content, 50, y, "----------------------------------------------",
                                 PDType1Font.HELVETICA, 10);
                         y -= 12;
                     }
@@ -148,17 +134,9 @@ import org.springframework.stereotype.Service;
             content.beginText();
             content.setFont(font, fontSize);
             content.newLineAtOffset(x, y);
-            content.showText(safe(text));
+            content.showText(text);
             content.endText();
 
             return y - (fontSize + 7);
-        }
-
-        // Standard PDF Type 1 fonts support a limited character set.
-        private String safe(String value) {
-            if (value == null) {
-                return "";
-            }
-            return value.replaceAll("[^\\x20-\\x7E]", "?");
         }
     }

@@ -8,9 +8,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
     public class GlobalExceptionHandler {
 
-        @ExceptionHandler(EmployeeNotFoundException.class)
-        public ResponseEntity<String> HandleGlobalException(EmployeeNotFoundException ex){
+        @ExceptionHandler(DetailsNotFoundException.class)
+        public ResponseEntity<String> HandleGlobalException(DetailsNotFoundException ex){
 
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
         }
     }

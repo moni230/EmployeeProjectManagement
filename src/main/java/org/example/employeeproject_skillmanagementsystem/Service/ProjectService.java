@@ -1,7 +1,7 @@
 package org.example.employeeproject_skillmanagementsystem.Service;
 
 import org.example.employeeproject_skillmanagementsystem.Entity.Project;
-import org.example.employeeproject_skillmanagementsystem.GlobalExceptionHandler.EmployeeNotFoundException;
+import org.example.employeeproject_skillmanagementsystem.GlobalExceptionHandler.DetailsNotFoundException;
 import org.example.employeeproject_skillmanagementsystem.Repository.AssignmentRepo;
 import org.example.employeeproject_skillmanagementsystem.Repository.ProjectRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,7 +26,7 @@ public class ProjectService {
     public Project addProjects(Project project) {
 
         if(projectrepo.existsByProjectName(project.getProjectName())){
-            throw new EmployeeNotFoundException("Project name already exists!");
+            throw new DetailsNotFoundException("Project name already exists!");
         }
         return projectrepo.save(project);
     }
@@ -34,7 +34,7 @@ public class ProjectService {
     public Project updateProjectByName(Project project, String projectName) {
 
         Project existingProject = projectrepo.findByProjectName(projectName)
-                .orElseThrow(() -> new EmployeeNotFoundException("Project not found: " + projectName));
+                .orElseThrow(() -> new DetailsNotFoundException("Project not found: " + projectName));
 
         existingProject.setProjectName(projectName);
         existingProject.setSkills(project.getSkills());
@@ -45,7 +45,7 @@ public class ProjectService {
     public Optional<Project> viewProjectByName(String projectName) {
         if (!projectrepo.existsByProjectName(projectName)) {
 
-            throw new EmployeeNotFoundException("Project not found!");
+            throw new DetailsNotFoundException("Project not found!");
         }
         return projectrepo.findByProjectName(projectName);
     }
@@ -54,15 +54,15 @@ public class ProjectService {
 
         Project project = projectrepo.findById(projectId)
                 .orElseThrow(() ->
-                        new EmployeeNotFoundException("Project not found"));
+                        new DetailsNotFoundException("Project not found"));
 
         boolean hasAssignedEmployees =
                 assignmentRepo.existsByProject_ProjectIdAndStatus(
                         projectId, "ASSIGNED");
 
         if (hasAssignedEmployees) {
-            throw new EmployeeNotFoundException(
-                    "Unassign employees from this project to delete this project");
+            throw new DetailsNotFoundException(
+                    "Remove this project's assignments before deleting it.");
         }
 
         projectrepo.delete(project);

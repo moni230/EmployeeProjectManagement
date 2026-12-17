@@ -1,11 +1,9 @@
 package org.example.employeeproject_skillmanagementsystem.Repository;
-
 import org.example.employeeproject_skillmanagementsystem.Entity.Assignment;
 import org.example.employeeproject_skillmanagementsystem.Entity.Employees;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -19,7 +17,7 @@ public interface AssignmentRepo
     Optional<Assignment> findByEmployee_EmpIdAndProject_ProjectIdAndStatus(
             Integer empId, Integer projectId, String status);
 
-    List<Assignment> findByProject_ProjectId(Integer projectId);
+    List<Assignment> findByProject_ProjectIdAndStatus(Integer projectId, String status);
 
     @Query("""
         SELECT e FROM Employees e
@@ -32,5 +30,4 @@ public interface AssignmentRepo
     List<Employees> findUnassignedEmployees();
     boolean existsByEmployee_EmpIdAndStatus(Integer empId, String status);
     boolean existsByProject_ProjectIdAndStatus(Integer projectId, String status);
-
 }

@@ -1,7 +1,6 @@
 package org.example.employeeproject_skillmanagementsystem.Service;
-
 import org.example.employeeproject_skillmanagementsystem.Entity.Employees;
-import org.example.employeeproject_skillmanagementsystem.GlobalExceptionHandler.EmployeeNotFoundException;
+import org.example.employeeproject_skillmanagementsystem.GlobalExceptionHandler.DetailsNotFoundException;
 import org.example.employeeproject_skillmanagementsystem.Repository.AssignmentRepo;
 import org.example.employeeproject_skillmanagementsystem.Repository.EmployeeRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,24 +37,19 @@ public class EmployeeService {
         }
 
         else{
-            throw new EmployeeNotFoundException("Employee details not found with this id: "+ empId);
+            throw new DetailsNotFoundException("Employee details not found with this id: "+ empId);
         }
     }
 
     public void deleteEmployeeById(int empId) {
 
-        Employees employee = repo.findById(empId)
-                .orElseThrow(() ->
-                        new EmployeeNotFoundException("Employee not found"));
+        Employees employee = repo.findById(empId).orElseThrow(()-> new DetailsNotFoundException("Employee not found"));
 
-        boolean isAssigned =
-                assignmentRepo.existsByEmployee_EmpIdAndStatus(empId, "ASSIGNED");
+        boolean isAssigned = assignmentRepo.existsByEmployee_EmpIdAndStatus(empId, "ASSIGNED");
 
         if (isAssigned) {
-            throw new EmployeeNotFoundException(
-                    "Unassign this employee from a project before deletion");
+            throw new DetailsNotFoundException("Unassign this employee from their project before deleting them.");
         }
-
         repo.delete(employee);
     }
 
@@ -66,7 +60,7 @@ public class EmployeeService {
            return repo.findById(empId);
         }
         else{
-            throw new EmployeeNotFoundException("Employee details not found with this id: "+ empId);
+            throw new DetailsNotFoundException("Employee details not found with this id: "+ empId);
         }
     }
 }
